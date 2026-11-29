@@ -11,6 +11,13 @@ javac *.java
 java Main
 ```
 
+Run the model regression checks (no test framework required):
+
+```sh
+javac *.java
+java TimetableManagerTest
+```
+
 For the browser interface:
 
 ```sh
