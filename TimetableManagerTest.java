@@ -22,6 +22,8 @@ public class TimetableManagerTest {
         testFreeSlotOverlapDetection();
         testFreeSlotBoundaryIsAvailable();
         testInvalidFreeSlotTypeRejected();
+        testFreeSlotLookupIsCaseInsensitive();
+        testFreeSlotInvalidRangeRejected();
         System.out.println("Passed " + passed + " timetable regression checks.");
     }
 
@@ -122,6 +124,23 @@ public class TimetableManagerTest {
             manager.isFree("student", "A", "Monday", LocalTime.of(9, 0), LocalTime.of(10, 0));
         } catch (IllegalArgumentException e) { rejected = true; }
         check(rejected, "unsupported free-slot resource type is rejected");
+    }
+
+    private static void testFreeSlotLookupIsCaseInsensitive() {
+        TimetableManager manager = new TimetableManager();
+        manager.addLecture(lecture("A", "Teacher 1", "R1", "Monday", "09:00", "10:00"));
+        check(!manager.isFree("TEACHER", "teacher 1", "monday",
+                LocalTime.of(9, 0), LocalTime.of(9, 30)), "free-slot lookup is case-insensitive");
+    }
+
+    private static void testFreeSlotInvalidRangeRejected() {
+        TimetableManager manager = new TimetableManager();
+        boolean rejected = false;
+        try {
+            manager.isFree("classroom", "R1", "Monday",
+                    LocalTime.of(8, 30), LocalTime.of(9, 30));
+        } catch (IllegalArgumentException e) { rejected = true; }
+        check(rejected, "free-slot query outside working hours is rejected");
     }
 
 }
