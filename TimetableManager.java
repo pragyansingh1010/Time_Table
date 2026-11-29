@@ -143,9 +143,18 @@ public class TimetableManager {
     public List<String> getTeachers() { return new ArrayList<>(teachers); }
 
     public boolean isFree(String type, String name, String day, LocalTime start, LocalTime end) {
+        if (type == null || !(type.equalsIgnoreCase("teacher") || type.equalsIgnoreCase("classroom")))
+            throw new IllegalArgumentException("Type must be teacher or classroom.");
+        if (name == null || name.trim().isEmpty())
+            throw new IllegalArgumentException("Resource name is required.");
+        String validDay = normalizeDay(day);
+        if (start == null || end == null || !start.isBefore(end)
+                || start.isBefore(DAY_START) || end.isAfter(DAY_END))
+            throw new IllegalArgumentException("Time range must be within 09:00–17:00.");
+
         for (Lecture l : lectures) {
-            String resource = type.equals("teacher") ? l.getTeacher() : l.getClassroom();
-            if (resource.equalsIgnoreCase(name) && l.getDay().equalsIgnoreCase(day)
+            String resource = type.equalsIgnoreCase("teacher") ? l.getTeacher() : l.getClassroom();
+            if (resource.equalsIgnoreCase(name.trim()) && l.getDay().equalsIgnoreCase(validDay)
                     && l.getStartTime().isBefore(end) && start.isBefore(l.getEndTime())) return false;
         }
         return true;
