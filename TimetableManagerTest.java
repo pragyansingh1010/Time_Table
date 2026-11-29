@@ -19,6 +19,9 @@ public class TimetableManagerTest {
         testInvalidDayRejected();
         testLectureIsNotAddedWhenConflicting();
         testTeacherAddedAutomatically();
+        testFreeSlotOverlapDetection();
+        testFreeSlotBoundaryIsAvailable();
+        testInvalidFreeSlotTypeRejected();
         System.out.println("Passed " + passed + " timetable regression checks.");
     }
 
@@ -98,4 +101,27 @@ public class TimetableManagerTest {
         manager.addLecture(lecture("A", "New Teacher", "R1", "Monday", "09:00", "10:00"));
         check(manager.hasTeacher("New Teacher"), "teacher is registered when lecture is added");
     }
+    private static void testFreeSlotOverlapDetection() {
+        TimetableManager manager = new TimetableManager();
+        manager.addLecture(lecture("A", "Teacher 1", "R1", "Monday", "09:00", "10:00"));
+        check(!manager.isFree("teacher", "Teacher 1", "Monday",
+                LocalTime.of(9, 30), LocalTime.of(10, 30)), "occupied teacher interval is not free");
+    }
+
+    private static void testFreeSlotBoundaryIsAvailable() {
+        TimetableManager manager = new TimetableManager();
+        manager.addLecture(lecture("A", "Teacher 1", "R1", "Monday", "09:00", "10:00"));
+        check(manager.isFree("teacher", "Teacher 1", "Monday",
+                LocalTime.of(10, 0), LocalTime.of(11, 0)), "adjacent free interval is available");
+    }
+
+    private static void testInvalidFreeSlotTypeRejected() {
+        TimetableManager manager = new TimetableManager();
+        boolean rejected = false;
+        try {
+            manager.isFree("student", "A", "Monday", LocalTime.of(9, 0), LocalTime.of(10, 0));
+        } catch (IllegalArgumentException e) { rejected = true; }
+        check(rejected, "unsupported free-slot resource type is rejected");
+    }
+
 }
