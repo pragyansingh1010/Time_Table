@@ -31,7 +31,18 @@ cd backend
 powershell -ExecutionPolicy Bypass -File start.ps1
 ```
 
+<<<<<<< HEAD
 The script:
+=======
+Run the model regression checks (no test framework required):
+
+```sh
+javac *.java
+java TimetableManagerTest
+```
+
+For the browser interface:
+>>>>>>> a83964218ddece369f8d9381bd0fc8bdd6157c57
 
 1. Starts a **portable MySQL instance** on `127.0.0.1:3307` using the data
    directory in `backend/mysql/data` (created on first run, separate from your
