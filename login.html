@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In &middot; TIME TABLE</title>
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <div class="desk" id="desk">
+    <div class="auth-shell">
+      <div class="auth-card">
+        <p class="auth-brand">Time Table</p>
+        <h1>Log In</h1>
+        <p class="lede">Sign in to open your register and build clash-free timetables.</p>
+
+        <div class="form-message" id="formMessage" role="alert" aria-live="polite" hidden></div>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <div class="input-wrap">
+              <input type="email" id="email" name="email" placeholder="you@school.edu" autocomplete="email" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap has-toggle">
+              <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required>
+              <button type="button" class="pw-toggle" data-toggle-password="password" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-block" id="submitBtn">Log In</button>
+        </form>
+
+        <p class="alt-action">New to TIME TABLE? <a href="signup.html" id="signupLink">Create an account</a></p>
+        <div class="back"><a href="index.html">&#8592; Back to register</a></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

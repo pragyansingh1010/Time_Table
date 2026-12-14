@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up &middot; TIME TABLE</title>
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <div class="desk" id="desk">
+    <div class="auth-shell">
+      <div class="auth-card">
+        <p class="auth-brand">Time Table</p>
+        <h1>Sign Up</h1>
+        <p class="lede">Create an administrator account to start building timetables.</p>
+
+        <div class="form-message" id="formMessage" role="alert" aria-live="polite" hidden></div>
+
+        <form id="signupForm" novalidate>
+          <div class="field">
+            <label for="fullname">Full name</label>
+            <div class="input-wrap">
+              <input type="text" id="fullname" name="fullname" placeholder="John Doe" autocomplete="name" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <div class="input-wrap">
+              <input type="email" id="email" name="email" placeholder="you@school.edu" autocomplete="email" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap has-toggle">
+              <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="new-password" required>
+              <button type="button" class="pw-toggle" data-toggle-password="password" aria-label="Show password">Show</button>
+            </div>
+            <p class="field-hint">Use at least 6 characters.</p>
+          </div>
+
+          <div class="field">
+            <label for="confirm">Confirm password</label>
+            <div class="input-wrap has-toggle">
+              <input type="password" id="confirm" name="confirm" placeholder="••••••••" autocomplete="new-password" required>
+              <button type="button" class="pw-toggle" data-toggle-password="confirm" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-block" id="submitBtn">Create Account</button>
+        </form>
+
+        <p class="alt-action">Already have an account? <a href="login.html" id="loginLink">Log in</a></p>
+        <div class="back"><a href="index.html">&#8592; Back to register</a></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/signup.js"></script>
+</body>
+</html>

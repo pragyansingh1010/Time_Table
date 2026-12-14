@@ -1,0 +1,5 @@
+TIME TABLE server
+  URL      http://127.0.0.1:8090/
+  Static   C:\AI-Workspace\MyNewProjects\timetable-conflict-detector
+  Database timetable@127.0.0.1:3307/timetable
+Press Ctrl+C to stop.

@@ -1,97 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Timetable Conflict Detector</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TIME TABLE — Automated Timetable Conflict Detector</title>
+  <link rel="stylesheet" href="css/landing.css">
 </head>
 <body>
-<header class="top">
-  <div>
-    <h1>Timetable Conflict Detector</h1>
-    <p id="summary" class="muted"></p>
-  </div>
-  <nav id="tabs" aria-label="Timetable sections">
-    <button data-tab="timetable" class="active">Timetable</button>
-    <button data-tab="add">Add lecture</button>
-    <button data-tab="teachers">Teachers</button>
-    <button data-tab="free">Free slots</button>
-  </nav>
-</header>
+  <div class="desk" id="desk">
+    <div class="spotlight" aria-hidden="true"></div>
 
-<main>
-  <div id="toast" role="status" aria-live="polite"></div>
+    <!-- ======== Closed register ======== -->
+    <div class="register" id="register" role="button" tabindex="0" aria-expanded="false" aria-label="Open the TIME TABLE register">
+      <div class="book-wrap">
+        <div class="book-shadow" aria-hidden="true"></div>
 
-  <!-- TIMETABLE -->
-  <section id="timetable" class="panel active">
-    <div class="toolbar">
-      <label>View by
-        <select id="viewType">
-          <option value="all">Everything</option>
-          <option value="studentGroup">Student group</option>
-          <option value="teacher">Teacher</option>
-          <option value="classroom">Classroom</option>
-          <option value="subject">Subject</option>
-        </select>
-      </label>
-      <label id="viewValueWrap" hidden>Name
-        <select id="viewValue"></select>
-      </label>
-      <button id="resetBtn" class="ghost">Reset to sample data</button>
-    </div>
-    <div class="grid-wrap"><table id="grid"></table></div>
-    <p class="muted legend"><span class="dot clash"></span> Red outline = this lecture clashes with another one.</p>
-  </section>
+        <div class="book" id="book">
+          <div class="page-block" aria-hidden="true"></div>
+          <div class="cover cover-back" aria-hidden="true"></div>
 
-  <!-- ADD LECTURE -->
-  <section id="add" class="panel">
-    <h2>Add a lecture</h2>
-    <form id="lectureForm" class="form" autocomplete="off">
-      <label>Student group <input id="fGroup" list="groupList" placeholder="CSE-A" required></label>
-      <label>Teacher <select id="fTeacher" required></select></label>
-      <label>Subject <input id="fSubject" list="subjectList" placeholder="Java" required></label>
-      <label>Classroom <input id="fRoom" list="roomList" placeholder="Room 101" required></label>
-      <label>Day <select id="fDay" required></select></label>
-      <label>Start <input id="fStart" type="time" min="09:00" max="17:00" value="09:00" required></label>
-      <label>End <input id="fEnd" type="time" min="09:00" max="17:00" value="10:00" required></label>
-      <div class="form-actions">
-        <button type="submit">Add lecture</button>
-        <span id="formMsg" class="form-msg" role="status"></span>
+          <!-- Front cover — flips open around its spine edge -->
+          <div class="cover cover-front">
+            <div class="spine-bands" aria-hidden="true"></div>
+
+            <div class="cover-face">
+              <span class="ornament tl" aria-hidden="true"></span>
+              <span class="ornament tr" aria-hidden="true"></span>
+              <span class="ornament bl" aria-hidden="true"></span>
+              <span class="ornament br" aria-hidden="true"></span>
+
+              <div class="label">
+                <p class="cover-eyebrow">Automated Timetable Conflict Detector</p>
+                <h1 class="title">TIME<br>TABLE</h1>
+                <hr class="rule" aria-hidden="true">
+                <p class="subtitle">Class Scheduling &amp; Conflict Detection</p>
+              </div>
+            </div>
+
+            <div class="edge" aria-hidden="true"></div>
+            <div class="spine-shadow" aria-hidden="true"></div>
+          </div>
+        </div>
       </div>
-    </form>
-    <datalist id="groupList"></datalist>
-    <datalist id="subjectList"></datalist>
-    <datalist id="roomList"></datalist>
-    <p class="muted">A lecture that clashes with an existing one (same teacher, room or group at the same time) is rejected, and the clash is explained.</p>
-  </section>
 
-  <!-- TEACHERS -->
-  <section id="teachers" class="panel">
-    <h2>Teachers</h2>
-    <form id="teacherForm" class="inline-form">
-      <input aria-label="Teacher name" id="tName" placeholder="Teacher name, e.g. Dr. Kaur" required>
-      <button type="submit">Add teacher</button>
-    </form>
-    <ul id="teacherList" class="cards"></ul>
-  </section>
-
-  <!-- FREE SLOTS -->
-  <section id="free" class="panel">
-    <h2>Free one-hour slots</h2>
-    <div class="toolbar">
-      <label>Find for
-        <select id="freeType">
-          <option value="teacher">Teacher</option>
-          <option value="classroom">Classroom</option>
-        </select>
-      </label>
-      <label>Name <select id="freeName"></select></label>
+      <span class="hint" id="hint">Click to open the register</span>
     </div>
-    <div id="freeResult" class="free-grid"></div>
-  </section>
-</main>
 
-<script src="script.js"></script>
+    <!-- ======== Open register (full spread) ======== -->
+    <div class="open-book" id="openBook" role="dialog" aria-modal="true" aria-label="TIME TABLE register">
+      <button class="close-btn" id="closeBtn" aria-label="Close register">&#215;</button>
+      <span class="open-ribbon" aria-hidden="true"></span>
+
+      <div class="open-spread">
+        <section class="open-page open-page-left">
+          <p class="eyebrow">Automated Timetable Conflict Detector</p>
+          <h2>TIME TABLE</h2>
+          <p class="tagline">Build clash-free class schedules.</p>
+          <p class="description">
+            TIME TABLE is an automated timetable management tool. Assign teachers, classrooms, courses
+            and time slots, and the system checks every entry for overlapping schedules — flagging
+            conflicts before your timetable is finalized.
+          </p>
+          <p class="description">
+            No more double-booked teachers or rooms. Every conflict is caught early, so your weekly
+            timetable stays clean and ready to publish.
+          </p>
+        </section>
+
+        <section class="open-page open-page-right">
+          <h3>What you can do</h3>
+          <ul class="features">
+            <li><span class="chip">T</span><span>Add and manage teachers and courses</span></li>
+            <li><span class="chip">R</span><span>Assign classrooms and time slots</span></li>
+            <li><span class="chip">C</span><span>Detect timetable conflicts automatically</span></li>
+            <li><span class="chip">W</span><span>View weekly timetables and conflict reports</span></li>
+          </ul>
+
+          <div class="auth-actions">
+            <a href="login.html" class="btn btn-primary">Log In</a>
+            <a href="signup.html" class="btn btn-outline">Sign Up</a>
+          </div>
+
+          <p class="footer-note">Timetable Conflict Detector &middot; HTML &middot; Core Java &middot; JDBC &middot; MySQL</p>
+        </section>
+      </div>
+    </div>
+
+    <p class="desk-footer" aria-hidden="true">TIME TABLE &middot; Open register to begin</p>
+  </div>
+
+  <script src="js/api-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/landing.js"></script>
 </body>
 </html>

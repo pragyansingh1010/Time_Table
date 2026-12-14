@@ -1,0 +1,186 @@
+/* =========================================
+   Auth pages — Log In / Sign Up
+   Uses the shared landing.css desk background.
+   ========================================= */
+
+.auth-shell {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+.auth-card {
+  width: min(420px, 94vw);
+  background: rgba(255, 248, 236, 0.96);
+  border: 1px solid rgba(0, 0, 0, 0.22);
+  border-top: 3px solid var(--gold);
+  border-radius: 14px;
+  padding: 34px 32px 28px;
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  color: #2c1a10;
+}
+
+.auth-brand {
+  margin: 0 0 10px;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 11px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #8a6b22;
+}
+
+.auth-card h1 {
+  font-family: var(--serif);
+  font-size: 26px;
+  letter-spacing: 0.22em;
+  margin: 0 0 8px;
+  color: #5a1f24;
+  text-align: center;
+}
+
+.auth-card .lede {
+  text-align: center;
+  color: #5a4030;
+  margin: 0 0 22px;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+/* ---- fields ---- */
+.field { margin-bottom: 16px; }
+
+.field > label {
+  display: block;
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin: 0 0 7px;
+  color: #5a1f24;
+  font-weight: 700;
+}
+
+.field-hint {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: rgba(90, 64, 48, 0.75);
+}
+
+.input-wrap { position: relative; }
+
+.input-wrap input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid rgba(90, 64, 48, 0.45);
+  border-radius: 7px;
+  background: #fff;
+  color: #2c1a10;
+  font-size: 15px;
+  font-family: inherit;
+  margin: 0;
+}
+
+.input-wrap.has-toggle input { padding-right: 68px; }
+
+.input-wrap input:focus {
+  outline: 2px solid var(--gold);
+  border-color: transparent;
+}
+
+.pw-toggle {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 0;
+  color: #7a3038;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.pw-toggle:hover { background: rgba(90, 31, 36, 0.08); }
+
+/* ---- messages ---- */
+.form-message {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  border: 1px solid transparent;
+}
+.form-message[hidden] { display: none; }
+.form-message.is-error {
+  background: #fbeceb;
+  border-color: #d98a85;
+  color: #7d211c;
+}
+.form-message.is-success {
+  background: #eef6ec;
+  border-color: #8bbd8b;
+  color: #2c5a2c;
+}
+.form-message a { color: inherit; font-weight: 700; }
+
+/* ---- buttons & links ---- */
+.btn-block {
+  width: 100%;
+  padding: 12px;
+  margin-top: 2px;
+  background: linear-gradient(180deg, #4a181d, #3d1418);
+  color: var(--gold-bright);
+  border: 2px solid var(--gold);
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  transition: filter 0.15s ease, transform 0.12s ease;
+}
+.btn-block:hover { filter: brightness(1.12); }
+.btn-block:active { transform: translateY(1px); }
+.btn-block[disabled] { opacity: 0.6; cursor: default; filter: none; transform: none; }
+
+.alt-action {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 13.5px;
+  color: #5a4030;
+}
+.alt-action a {
+  color: #7a3038;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(122, 48, 56, 0.35);
+}
+.alt-action a:hover { color: #5a1f24; border-bottom-color: #5a1f24; }
+
+.back {
+  margin-top: 16px;
+  text-align: center;
+}
+.back a {
+  color: var(--gold-dim);
+  text-decoration: none;
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.back a:hover { text-decoration: underline; color: var(--gold); }
+
+@media (max-width: 420px) {
+  .auth-card { padding: 28px 20px 24px; }
+  .auth-card h1 { font-size: 23px; }
+}

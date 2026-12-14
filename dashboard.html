@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workspace &middot; TIME TABLE</title>
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <div class="desk" id="desk">
+    <div class="workspace" id="dashboardShell">
+
+      <header class="ws-topbar">
+        <a class="dash-brand" href="#overview" data-go="overview">Time Table</a>
+        <div class="dash-user">
+          <span class="avatar" id="avatar" aria-hidden="true">?</span>
+          <span class="dash-user-meta">
+            <span class="dash-user-name" id="userName">Signed-in user</span>
+            <span class="dash-user-email" id="userEmail"></span>
+          </span>
+          <span class="sync-pill" id="syncStatus" role="status" aria-live="polite" hidden>MySQL synced</span>
+          <button type="button" class="btn-logout" id="logoutBtn">Log Out</button>
+        </div>
+      </header>
+
+      <div class="ws-layout">
+
+        <aside class="ws-sidebar">
+          <nav class="ws-nav" aria-label="Workspace sections">
+            <button type="button" class="ws-nav-btn is-active" data-view="overview" aria-current="page">
+              <span class="ws-nav-icon" aria-hidden="true">O</span><span>Overview</span>
+            </button>
+            <button type="button" class="ws-nav-btn" data-view="teachers">
+              <span class="ws-nav-icon" aria-hidden="true">T</span><span>Teachers</span>
+            </button>
+            <button type="button" class="ws-nav-btn" data-view="rooms">
+              <span class="ws-nav-icon" aria-hidden="true">R</span><span>Classrooms</span>
+            </button>
+            <button type="button" class="ws-nav-btn" data-view="courses">
+              <span class="ws-nav-icon" aria-hidden="true">C</span><span>Courses</span>
+            </button>
+            <button type="button" class="ws-nav-btn" data-view="slots">
+              <span class="ws-nav-icon" aria-hidden="true">S</span><span>Time Slots</span>
+            </button>
+            <button type="button" class="ws-nav-btn" data-view="timetable">
+              <span class="ws-nav-icon" aria-hidden="true">W</span><span>Timetable</span>
+            </button>
+            <button type="button" class="ws-nav-btn" data-view="conflicts">
+              <span class="ws-nav-icon" aria-hidden="true">!</span><span>Conflicts</span>
+              <span class="nav-badge" id="conflictBadge" hidden>0</span>
+            </button>
+          </nav>
+
+          <div class="ws-sidefoot">
+            <p id="sessionLine">Signed in</p>
+            <a href="index.html">&#8592; Back to register</a>
+          </div>
+        </aside>
+
+        <main class="ws-main" id="wsMain">
+
+          <!-- ================= OVERVIEW ================= -->
+          <section class="view is-active" id="view-overview" data-view="overview">
+            <header class="panel-head overview-head">
+              <div>
+                <p class="panel-eyebrow">Automated Timetable Conflict Detector</p>
+                <h2 id="greeting">Welcome.</h2>
+                <p class="panel-sub">Build your week section by section. Every entry is checked for double-booked teachers, rooms and classes.</p>
+              </div>
+            </header>
+
+            <div class="stat-grid">
+              <button type="button" class="stat-card" data-go="teachers">
+                <span class="stat-label">Teachers</span>
+                <span class="stat-value" id="statTeachers">0</span>
+                <span class="stat-note">Manage staff</span>
+              </button>
+              <button type="button" class="stat-card" data-go="rooms">
+                <span class="stat-label">Classrooms</span>
+                <span class="stat-value" id="statRooms">0</span>
+                <span class="stat-note">Manage rooms</span>
+              </button>
+              <button type="button" class="stat-card" data-go="courses">
+                <span class="stat-label">Courses</span>
+                <span class="stat-value" id="statCourses">0</span>
+                <span class="stat-note">Manage subjects</span>
+              </button>
+              <button type="button" class="stat-card" data-go="timetable">
+                <span class="stat-label">Scheduled classes</span>
+                <span class="stat-value" id="statEntries">0</span>
+                <span class="stat-note">Open the week</span>
+              </button>
+              <button type="button" class="stat-card stat-card-conflict" data-go="conflicts" id="statConflictCard">
+                <span class="stat-label">Conflicts</span>
+                <span class="stat-value" id="statConflicts">0</span>
+                <span class="stat-note" id="statConflictNote">All clear</span>
+              </button>
+            </div>
+
+            <div class="overview-grid">
+              <article class="panel-card">
+                <div class="card-head">
+                  <h3>Conflict watch</h3>
+                  <button type="button" class="linklike" data-go="conflicts">Full report</button>
+                </div>
+                <div id="overviewConflicts"></div>
+              </article>
+
+              <article class="panel-card">
+                <div class="card-head">
+                  <h3>Getting started</h3>
+                  <button type="button" class="linklike" id="sampleBtn" data-sample>Load sample data</button>
+                </div>
+                <div id="overviewChecklist"></div>
+                <p class="form-hint" id="sampleHint">New here? Load a sample week with teachers, rooms, courses and a few deliberate clashes so you can watch the detector work.</p>
+              </article>
+            </div>
+          </section>
+
+          <!-- ================= TEACHERS ================= -->
+          <section class="view" id="view-teachers" data-view="teachers" hidden>
+            <header class="panel-head">
+              <div>
+                <p class="panel-eyebrow">People</p>
+                <h2>Teachers</h2>
+                <p class="panel-sub">Add teaching staff, then attach them to the courses they teach.</p>
+              </div>
+              <span class="count-pill" id="teacherCount">0 teachers</span>
+            </header>
+
+            <div class="split">
+              <article class="panel-card">
+                <h3 id="teacherFormTitle">Add a teacher</h3>
+                <form id="teacherForm" class="stack" novalidate>
+                  <input type="hidden" id="teacherId" value="">
+                  <label>Full name
+                    <input type="text" id="teacherName" maxlength="60" placeholder="e.g. Ada Lovelace" autocomplete="off">
+                  </label>
+                  <label>Department <span class="opt">(optional)</span>
+                    <input type="text" id="teacherDept" maxlength="60" placeholder="e.g. Mathematics" autocomplete="off">
+                  </label>
+                  <label>Email <span class="opt">(optional)</span>
+                    <input type="email" id="teacherEmail" maxlength="120" placeholder="e.g. ada@school.edu" autocomplete="off">
+                  </label>
+                  <p class="form-hint" id="teacherHint" hidden></p>
+                  <div class="form-actions">
+                    <button type="submit" class="btn-solid" id="teacherSubmit">Add teacher</button>
+                    <button type="button" class="btn-ghost" id="teacherCancel" hidden>Cancel</button>
+                  </div>
+                </form>
+              </article>
+
+              <article class="panel-card">
+                <h3>Teaching staff</h3>
+                <div class="entity-list" id="teacherList"></div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ================= CLASSROOMS ================= -->
+          <section class="view" id="view-rooms" data-view="rooms" hidden>
+            <header class="panel-head">
+              <div>
+                <p class="panel-eyebrow">Spaces</p>
+                <h2>Classrooms</h2>
+                <p class="panel-sub">Register rooms, labs and halls so the timetable knows what is available.</p>
+              </div>
+              <span class="count-pill" id="roomCount">0 rooms</span>
+            </header>
+
+            <div class="split">
+              <article class="panel-card">
+                <h3 id="roomFormTitle">Add a classroom</h3>
+                <form id="roomForm" class="stack" novalidate>
+                  <input type="hidden" id="roomId" value="">
+                  <label>Room name
+                    <input type="text" id="roomName" maxlength="60" placeholder="e.g. Room 101 or Lab A" autocomplete="off">
+                  </label>
+                  <label>Seats <span class="opt">(optional)</span>
+                    <input type="number" id="roomCapacity" min="0" max="9999" placeholder="e.g. 40">
+                  </label>
+                  <label>Type <span class="opt">(optional)</span>
+                    <input type="text" id="roomKind" maxlength="40" placeholder="e.g. Computer lab" autocomplete="off">
+                  </label>
+                  <p class="form-hint" id="roomHint" hidden></p>
+                  <div class="form-actions">
+                    <button type="submit" class="btn-solid" id="roomSubmit">Add classroom</button>
+                    <button type="button" class="btn-ghost" id="roomCancel" hidden>Cancel</button>
+                  </div>
+                </form>
+              </article>
+
+              <article class="panel-card">
+                <h3>Available spaces</h3>
+                <div class="entity-list" id="roomList"></div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ================= COURSES ================= -->
+          <section class="view" id="view-courses" data-view="courses" hidden>
+            <header class="panel-head">
+              <div>
+                <p class="panel-eyebrow">Subjects</p>
+                <h2>Courses</h2>
+                <p class="panel-sub">Give each course a code, a title and the teacher who normally takes it.</p>
+              </div>
+              <span class="count-pill" id="courseCount">0 courses</span>
+            </header>
+
+            <div class="split">
+              <article class="panel-card">
+                <h3 id="courseFormTitle">Add a course</h3>
+                <form id="courseForm" class="stack" novalidate>
+                  <input type="hidden" id="courseId" value="">
+                  <div class="field-row">
+                    <label>Code
+                      <input type="text" id="courseCode" maxlength="16" placeholder="e.g. MATH101" autocomplete="off">
+                    </label>
+                    <label>Periods / week
+                      <input type="number" id="courseWeekly" min="1" max="40" value="3">
+                    </label>
+                  </div>
+                  <label>Course title
+                    <input type="text" id="courseTitle" maxlength="80" placeholder="e.g. Algebra &amp; Geometry" autocomplete="off">
+                  </label>
+                  <label>Teacher
+                    <select id="courseTeacher">
+                      <option value="">No teacher assigned</option>
+                    </select>
+                  </label>
+                  <p class="form-hint" id="courseHint" hidden></p>
+                  <div class="form-actions">
+                    <button type="submit" class="btn-solid" id="courseSubmit">Add course</button>
+                    <button type="button" class="btn-ghost" id="courseCancel" hidden>Cancel</button>
+                  </div>
+                </form>
+                <p class="form-hint" id="courseTeacherEmpty" hidden>Add a teacher first to assign this course.</p>
+              </article>
+
+              <article class="panel-card">
+                <h3>Course catalogue</h3>
+                <div class="entity-list" id="courseList"></div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ================= TIME SLOTS ================= -->
+          <section class="view" id="view-slots" data-view="slots" hidden>
+            <header class="panel-head">
+              <div>
+                <p class="panel-eyebrow">Week structure</p>
+                <h2>Time Slots</h2>
+                <p class="panel-sub">Set when the day starts and how long each period lasts. The timetable grid is generated from this.</p>
+              </div>
+              <span class="count-pill" id="slotCount">0 periods</span>
+            </header>
+
+            <div class="split">
+              <article class="panel-card">
+                <h3>Bell schedule</h3>
+                <form id="slotForm" class="stack" novalidate>
+                  <div class="field-row">
+                    <label><span class="field-label">Day starts at</span>
+                      <input type="time" id="slotStart">
+                    </label>
+                    <label><span class="field-label">Period length <span class="field-unit">(min)</span></span>
+                      <input type="number" id="slotMinutes" min="20" max="180">
+                    </label>
+                    <label><span class="field-label">Periods per day</span>
+                      <input type="number" id="slotCountInput" min="1" max="12">
+                    </label>
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn-solid">Apply schedule</button>
+                  </div>
+                  <p class="form-hint" id="slotHint">Changing the number of periods removes any timetable entries that fall outside the new week.</p>
+                </form>
+              </article>
+
+              <article class="panel-card">
+                <h3>Generated periods</h3>
+                <ol class="slot-list" id="slotPreview"></ol>
+              </article>
+            </div>
+          </section>
+
+          <!-- ================= TIMETABLE ================= -->
+          <section class="view" id="view-timetable" data-view="timetable" hidden>
+            <header class="panel-head">
+              <div>
+                <p class="panel-eyebrow">The week</p>
+                <h2>Timetable</h2>
+                <p class="panel-sub">Click any cell to schedule a class. Cells with a red edge contain a clash.</p>
+              </div>
+              <span class="count-pill" id="ttEntryCount">0 classes</span>
+            </header>
+
+            <div class="setup-banner" id="setupBanner" hidden>
+              <p id="setupBannerText"></p>
+              <button type="button" class="linklike" data-go="overview">Open overview</button>
+            </div>
+
+            <article class="panel-card tt-card">
+              <div class="tt-toolbar">
+                <span class="legend"><span class="legend-swatch" aria-hidden="true"></span> Conflict</span>
+                <button type="button" class="btn-ghost btn-danger-ghost" id="clearEntriesBtn">Clear the week</button>
+              </div>
+              <div class="tt-scroll">
+                <table class="tt" id="ttGrid" aria-label="Weekly timetable"></table>
+              </div>
+            </article>
+          </section>
+
+          <!-- ================= CONFLICTS ================= -->
+          <section class="view" id="view-conflicts" data-view="conflicts" hidden>
+            <header class="panel-head">
+              <div>
+                <p class="panel-eyebrow">Automated check</p>
+                <h2>Conflict report</h2>
+                <p class="panel-sub">A teacher, room or class group scheduled twice in the same period is flagged here.</p>
+              </div>
+              <span class="count-pill" id="conflictCountPill">0 conflicts</span>
+            </header>
+
+            <div id="conflictList" class="conflict-list"></div>
+          </section>
+
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ENTRY MODAL ================= -->
+  <div class="modal-backdrop" id="entryModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="entryModalTitle">
+      <button type="button" class="modal-close" id="entryModalClose" aria-label="Close">&times;</button>
+      <p class="panel-eyebrow">Timetable entry</p>
+      <h2 id="entryModalTitle">Monday &middot; Period 1</h2>
+      <p class="modal-sub" id="entryModalSub">08:00 &ndash; 09:00</p>
+
+      <div class="modal-existing" id="entryExisting"></div>
+
+      <form id="entryForm" class="stack" novalidate>
+        <div class="entry-grid">
+          <label>Class / section
+            <input type="text" id="entrySection" maxlength="24" placeholder="e.g. CS-A" autocomplete="off">
+          </label>
+          <label>Course
+            <select id="entryCourse"></select>
+          </label>
+          <label>Teacher
+            <select id="entryTeacher"></select>
+          </label>
+          <label>Room
+            <select id="entryRoom"></select>
+          </label>
+        </div>
+        <p class="form-hint" id="entryHint" hidden></p>
+        <div class="form-actions">
+          <button type="submit" class="btn-solid">Add to timetable</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/api-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
